@@ -23,12 +23,12 @@
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-lottery/"><b>🌐 官网</b></a> ·
+  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-lottery/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-lottery/demo/desktop/"><b>💻 桌面演示</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-lottery.pages.dev/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　<a href="https://itxinfei-lottery.pages.dev/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-lottery.pages.dev/demo/desktop/"><b>💻 桌面演示</b></a>
 </p>
 
