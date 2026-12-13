@@ -7,11 +7,11 @@
 <h4 align="center">跑在会议室投影上的现场抽奖程序。双窗口、断网可用、结果可复现</h4>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/choujiang/stargazers"><img src="https://gitee.com/itxinfei/choujiang/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/choujiang/members"><img src="https://gitee.com/itxinfei/choujiang/badge/fork.svg?theme=gvp" alt="fork"></a>
-  <a href="https://github.com/itxinfei/itxinfei-lottery"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fxfcj-181717.svg?logo=github&logoColor=white" alt="github"></a>
-  <a href="https://itxinfei.github.io/xfcj/"><img src="https://img.shields.io/badge/项目官网-itxinfei.github.io%2Fxfcj-C0272D.svg" alt="site"></a>
-  <a href="https://gitee.com/itxinfei/choujiang/releases"><img src="https://img.shields.io/badge/发行版-v3.0.2-2BA471.svg" alt="release"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-lottery/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-lottery/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-lottery/members"><img src="https://gitee.com/itxinfei/itxinfei-lottery/badge/fork.svg?theme=gvp" alt="fork"></a>
+  <a href="https://github.com/itxinfei/itxinfei-lottery"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fitxinfei-lottery-181717.svg?logo=github&logoColor=white" alt="github"></a>
+  <a href="https://itxinfei.github.io/itxinfei-lottery/"><img src="https://img.shields.io/badge/项目官网-itxinfei.github.io%2Fitxinfei-lottery-C0272D.svg" alt="site"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-lottery/releases"><img src="https://img.shields.io/badge/发行版-v3.0.2-2BA471.svg" alt="release"></a>
   <img src="https://img.shields.io/badge/version-v3.0.2-brightgreen.svg" alt="version">
   <img src="https://img.shields.io/badge/release-2026.11-blue.svg" alt="release">
   <img src="https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white" alt="python">
@@ -23,8 +23,8 @@
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfcj/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/xfcj/demo/desktop/"><b>💻 桌面演示</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-lottery/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-lottery/demo/desktop/"><b>💻 桌面演示</b></a>
 </p>
 
 <p align="center">
@@ -39,8 +39,8 @@
   <a href="#四关于公平">关于公平</a> ·
   <a href="#五快速开始">快速开始</a> ·
   <a href="#九常见问题">常见问题</a> ·
-  <a href="https://gitee.com/itxinfei/choujiang/releases">版本发布</a> ·
-  <a href="https://itxinfei.github.io/xfcj/">项目官网</a>
+  <a href="https://gitee.com/itxinfei/itxinfei-lottery/releases">版本发布</a> ·
+  <a href="https://itxinfei.github.io/itxinfei-lottery/">项目官网</a>
 </p>
 
 ---
@@ -69,7 +69,7 @@
 
 图标和名字都不是写死在代码里的：设置页的「品牌」组里能改软件名、英文名、出品方、图标缺省字，还能直接换一张自己的图片。改完之后顶栏、大屏、封面预览、任务栏一起换，不用重启。
 
-Gitee 主仓仍叫 `choujiang`，已有 clone、链接、脚本都不受影响；GitHub 镜像与双站命名统一用缩写 `xfcj`（itxinfei.github.io/xfcj · itxinfei-lottery.pages.dev）。
+Gitee 与 GitHub 双端仓库名统一为 `itxinfei-lottery`，clone 地址与镜像链接均已切换；官网双站为 itxinfei.github.io/itxinfei-lottery 与 itxinfei-lottery.pages.dev。
 
 ## 二、功能
 
@@ -211,8 +211,8 @@ python tools/make_icon.py
 Python 3.10 以上。
 
 ```bash
-git clone https://gitee.com/itxinfei/choujiang.git
-cd choujiang
+git clone https://gitee.com/itxinfei/itxinfei-lottery.git
+cd itxinfei-lottery
 
 python -m venv .venv
 
@@ -283,7 +283,7 @@ pyinstaller --noconfirm XinfeiLottery.spec
 ## 八、项目结构
 
 ```
-xfcj/
+itxinfei-lottery/
 ├── app/
 │   ├── main.py             # 入口：QApplication + 主窗口
 │   ├── context.py          # 应用上下文，仓库与会话的单例入口
