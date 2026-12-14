@@ -10,8 +10,8 @@
 | 打包与现场运维 | [02-部署与运维.md](./02-部署与运维.md) |
 | 二次开发 | [03-二次开发.md](./03-二次开发.md) |
 | 场景配置方案 | [../SCENARIOS.md](../SCENARIOS.md) |
-| 源码 | <https://gitee.com/itxinfei/choujiang> |
-| 发行版 | <https://gitee.com/itxinfei/choujiang/releases> |
+| 源码 | <https://gitee.com/itxinfei/itxinfei-lottery> |
+| 发行版 | <https://gitee.com/itxinfei/itxinfei-lottery/releases> |
 | 项目官网 | <https://itxinfei.github.io/xfcj/> · <https://itxinfei-xfcj.pages.dev/xfcj/> |
 
 ## 适用读者
