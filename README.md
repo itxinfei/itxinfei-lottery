@@ -61,6 +61,17 @@
 
 不适合：需要审计留痕、多方监督、逐人核验的正式摇号（车牌、学位、保障房分配这类）。那种场景要的是可复核的流程和第三方见证，不是一个单机工具能背的。
 
+### 痛点与解法
+
+现场抽奖有三个老坑，这里的答法一一对应：
+
+| 你关心的 | 这套怎么解 |
+|---|---|
+| 临开场装不上、现场没网 | PyInstaller 打成文件夹，拷到机器双击即用，不装 Python、不联网 |
+| 投到墙上字糊成一片 | 大屏独立窗口，字号按屏幕高度算，全屏后只剩滚动与揭晓 |
+| 抽完没人信结果 | 随机种子当场公开，同名单同种子顺序完全一致，结果可复现 |
+| 主持人操作被观众看到 | 主控与大屏两个窗口，大屏没有任何可点元素 |
+
 ### 名字与图标
 
 软件叫「心飞抽奖」，出自我自己的项目线「心飞为你飞」。名字里那个「心」有两层意思：一是「心飞」这个前缀，二是抽奖这件事本身——台上那一下的紧张、顿住、然后笑出来，都在这颗心前面演完。
@@ -208,6 +219,8 @@ python tools/make_icon.py
 
 ## 五、快速开始
 
+> 启动命令（下方三条入口等价，打开同一个桌面版）。
+
 Python 3.10 以上。
 
 ```bash
@@ -238,6 +251,14 @@ Windows 上不想敲命令，双击根目录的 `run.cmd`。
 > 依赖装在虚拟环境里。没激活 `.venv` 就直接跑系统的 `python`，会报 `No module named 'PySide6'`——不是程序坏了，是跑错了 Python。
 
 Linux 上如果报 Qt 平台插件加载失败（`xcb` 相关），补两个系统库：Debian/Ubuntu 用 `apt install libxcb-cursor0 libxkbcommon-x11-0`。
+
+## 启动命令
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows 用 .venv\Scripts\activate
+pip install -r requirements.txt
+python -m app.main                                  # 或 python main.py / python -m app
+```
 
 ## 六、开发与测试
 
@@ -279,6 +300,16 @@ pyinstaller --noconfirm XinfeiLottery.spec
 **为什么不是单文件**：单文件模式每次启动都要把几十 MB 解压到临时目录，冷启明显更慢，杀软也更容易对「自己解压自己运行」的程序报毒。目录模式只在首次拷过去时占一次时间，之后启动就是直接加载。
 
 打包时容易漏的是资源：QSS 模板和 SVG 图标必须一起进包，否则下拉箭头、上下按钮、复选框的勾都会露白底；内置品牌图标也必须一起进，否则顶栏会退成一块字。spec 里这几条已经写好了，`PySide6.QtSvg` 也放进了 `hiddenimports`。
+
+## 关键数字与技术栈
+
+- **Python 3.10+** + **PySide6**（Qt 6 桌面 GUI），PyInstaller 单文件夹打包
+- 存储：**JSON + SQLite** 双后端，随机种子可公开、结果可复现
+- **5 套**配色 token + QSS 注入，**160 项**测试通过
+- **2 个窗口**：主控窗口 `main_window.py` + 大屏窗口 `stage_window.py`，独立皮肤
+- 跨平台：Windows / macOS / Linux，当前版本 v3.0.2
+
+以上是工程结构与版本统计，不是性能压测数据。
 
 ## 八、项目结构
 
