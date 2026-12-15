@@ -428,6 +428,34 @@ itxinfei-lottery/
   <b>如果这个工具帮你省了一个通宵的调试，点个 Star 就是最好的回报。</b>
 </p>
 
+## 界面截图
+
+> 以下截图取自仓库 `docs/screenshots/`，为桌面端现场程序实际运行界面。
+
+<div align="center">
+<img src="docs/screenshots/01_lottery.png" alt="抽奖主界面" width="100%">
+</div>
+
+<p align="center"><sub>抽奖主界面</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/02_participants.png" alt="参与人员管理" width="100%">
+</div>
+
+<p align="center"><sub>参与人员管理</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/03_prizes.png" alt="奖项设置" width="100%">
+</div>
+
+<p align="center"><sub>奖项设置</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/08_stage_idle.png" alt="大屏端 · 等候页" width="100%">
+</div>
+
+<p align="center"><sub>大屏端 · 等候页</sub></p>
+
 ## 联系
 
 技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
