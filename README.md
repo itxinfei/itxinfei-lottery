@@ -1,36 +1,46 @@
-<p align="center">
-  <img src="docs/brand/banner.png" alt="心飞抽奖 · XINFEI LOTTERY" width="100%">
-</p>
+<p align="center"><img src="docs/brand/banner.png" alt="心飞抽奖 · ITXINFEI LOTTERY" width="100%"/></p>
 
-<h1 align="center">心飞抽奖 · Xinfei Lottery</h1>
-
-<h4 align="center">跑在会议室投影上的现场抽奖程序。双窗口、断网可用、结果可复现</h4>
+<h1 align="center">心飞抽奖</h1>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei/itxinfei-lottery/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-lottery/badge/star.svg?theme=gvp" alt="star"></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-lottery/members"><img src="https://gitee.com/itxinfei/itxinfei-lottery/badge/fork.svg?theme=gvp" alt="fork"></a>
-  <a href="https://github.com/itxinfei/itxinfei-lottery"><img src="https://img.shields.io/badge/GitHub-itxinfei%2Fitxinfei-lottery-181717.svg?logo=github&logoColor=white" alt="github"></a>
-  <a href="https://itxinfei.github.io/itxinfei-lottery/"><img src="https://img.shields.io/badge/项目官网-itxinfei.github.io%2Fitxinfei-lottery-C0272D.svg" alt="site"></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-lottery/releases"><img src="https://img.shields.io/badge/发行版-v3.0.2-2BA471.svg" alt="release"></a>
-  <img src="https://img.shields.io/badge/version-v3.0.2-brightgreen.svg" alt="version">
-  <img src="https://img.shields.io/badge/release-2026.11-blue.svg" alt="release">
-  <img src="https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white" alt="python">
-  <img src="https://img.shields.io/badge/GUI-PySide6-41CD52.svg" alt="PySide6">
-  <img src="https://img.shields.io/badge/storage-JSON%20%2B%20SQLite-003B57.svg?logo=sqlite&logoColor=white" alt="SQLite">
-  <img src="https://img.shields.io/badge/tests-160%20passed-success.svg" alt="tests">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license">
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg" alt="platform">
+  <b>跑在会议室投影上的现场抽奖桌面程序：双窗口、断网可用、结果可复现</b><br/>
+  Python 3.10 + PySide6（Qt 6），PyInstaller 单文件夹打包，JSON + SQLite 存储，Apache-2.0 开源
 </p>
 
 <p align="center">
-  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-lottery/"><b>🌐 官网</b></a> ·
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-lottery/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-lottery/demo/desktop/"><b>💻 桌面演示</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　<a href="https://itxinfei-lottery.pages.dev/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-lottery.pages.dev/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-lottery.pages.dev/demo/desktop/"><b>💻 桌面演示</b></a>
 </p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-lottery" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-lottery" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-lottery/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-lottery/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-lottery/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-lottery/members"><img src="https://gitee.com/itxinfei/itxinfei-lottery/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white" alt="Python 3.10+"/>
+  <img src="https://img.shields.io/badge/GUI-PySide6-41CD52.svg" alt="PySide6"/>
+  <img src="https://img.shields.io/badge/storage-JSON%20%2B%20SQLite-003B57.svg?logo=sqlite&logoColor=white" alt="JSON + SQLite"/>
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License Apache-2.0"/>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg" alt="Windows | macOS | Linux"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>在线「桌面演示」是静态网页 mock，仅展示界面与交互，不连接真实抽奖逻辑；完整程序请按「快速开始」本地运行，或从 Releases 下载打包好的 Windows 版本（无需 Python、可离线）。演示入口访问码 <code>itxinfei</code>，演示账号 <code>admin / 123456</code>。GitHub Pages 为备用镜像。</sub></p>
 
 <p align="center">
   <a href="#一这是什么">这是什么</a> ·
