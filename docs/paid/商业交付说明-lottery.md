@@ -21,3 +21,5 @@
 邮箱：itxinfei@gmail.com　　仓库：gitee.com/itxinfei/itxinfei-lottery
 
 说明：本文只说明交付边界，不构成报价。
+
+本说明不含独立报价；文中涉及的模块价格均为模板参考价，不是最终报价，实际以客户需求与工作量核算后书面确认为准。
