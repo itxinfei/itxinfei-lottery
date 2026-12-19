@@ -1,10 +1,10 @@
 <p align="center"><img src="docs/brand/banner.png" alt="心飞抽奖 · ITXINFEI LOTTERY" width="100%"/></p>
 
-<h1 align="center">心飞抽奖</h1>
+<h1 align="center">心飞抽奖 · itxinfei-lottery</h1>
 
 <p align="center">
   <b>跑在会议室投影上的现场抽奖桌面程序：双窗口、断网可用、结果可复现</b><br/>
-  Python 3.10 + PySide6（Qt 6），PyInstaller 单文件夹打包，JSON + SQLite 存储，Apache-2.0 开源
+  Python 3.10+ · PySide6（Qt 6）· PyInstaller 单文件夹打包 · JSON + SQLite 存储 · Apache-2.0 开源
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　
+  <b>Cloudflare Pages</b>　
   <a href="https://itxinfei-lottery.pages.dev/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-lottery.pages.dev/demo/desktop/"><b>💻 桌面演示</b></a>
 </p>
@@ -40,198 +40,122 @@
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
-<p align="center"><sub>在线「桌面演示」是静态网页 mock，仅展示界面与交互，不连接真实抽奖逻辑；完整程序请按「快速开始」本地运行，或从 Releases 下载打包好的 Windows 版本（无需 Python、可离线）。演示入口访问码 <code>itxinfei</code>，演示账号 <code>admin / 123456</code>。GitHub Pages 为备用镜像。</sub></p>
-
-<p align="center">
-  <a href="#一这是什么">这是什么</a> ·
-  <a href="#二功能">功能</a> ·
-  <a href="#三换自己的名字和图标">换品牌</a> ·
-  <a href="#四关于公平">关于公平</a> ·
-  <a href="#五快速开始">快速开始</a> ·
-  <a href="#九常见问题">常见问题</a> ·
-  <a href="https://gitee.com/itxinfei/itxinfei-lottery/releases">版本发布</a> ·
-  <a href="https://itxinfei.github.io/itxinfei-lottery/">项目官网</a>
-</p>
+<p align="center"><sub>在线「桌面演示」是静态网页 mock，仅展示界面与交互，不连接真实抽奖逻辑；完整程序请按「快速启动」本地运行，或从 Releases 下载打包好的 Windows 版本（无需 Python、可离线）。演示入口访问码 <code>itxinfei</code>，演示账号 <code>admin / 123456</code>。GitHub Pages 为备用镜像。</sub></p>
 
 ---
 
-## 一、这是什么
+## 60 秒看懂
 
-一个专门给现场活动用的抽奖程序。主持人开一个窗口操作，观众看另一块屏。
+心飞抽奖是一个**专门给线下现场活动用的桌面抽奖程序**：主持人在主控窗口操作，观众看另一块独立大屏。它针对现场三个老坑给出答案——临开场装不上（PyInstaller 打包、双击即用、不联网）、投到墙上字糊（大屏独立窗口、字号按屏幕高度自适应）、抽完没人信（随机种子可当场公开、同名单同种子结果完全一致）。
 
-做过现场的人都踩过这三个坑：临开场装不上、投到墙上字糊成一片、抽完没人信结果。这个程序在这三件事上的答法分别是：
-
-- **装上就能跑**。PyInstaller 打成一个文件夹，拷到现场机器双击，不用装 Python、不联网。
-- **投出去看得清**。大屏是独立窗口，字号按屏幕高度算，不靠手调；全屏之后视野里只剩滚动和揭晓。
-- **结果能复现**。随机种子可以当场公开，同一套名单配同一个种子，抽出来的顺序完全一致。
-
-主控和大屏是两个窗口，这点是有意的：大屏只负责呈现，身上没有任何要鼠标点的东西。主持人在自己屏上切名单、换奖项、看作废记录，观众那边画面不会跟着鼠标跑。
-
-适合：公司年会、答谢会、团建的台上抽奖；展会、门店的现场互动；几十到几百人的场子。
-
-不适合：需要审计留痕、多方监督、逐人核验的正式摇号（车牌、学位、保障房分配这类）。那种场景要的是可复核的流程和第三方见证，不是一个单机工具能背的。
-
-### 痛点与解法
-
-现场抽奖有三个老坑，这里的答法一一对应：
-
-| 你关心的 | 这套怎么解 |
-|---|---|
-| 临开场装不上、现场没网 | PyInstaller 打成文件夹，拷到机器双击即用，不装 Python、不联网 |
-| 投到墙上字糊成一片 | 大屏独立窗口，字号按屏幕高度算，全屏后只剩滚动与揭晓 |
+| 你关心的 | 心飞抽奖怎么解 |
+| --- | --- |
+| 临开场装不上、现场没网 | PyInstaller 打成文件夹，拷到现场机器双击即用，不装 Python、不联网 |
+| 投到墙上字糊成一片 | 大屏独立窗口，字号按屏幕高度计算，全屏后只剩滚动与揭晓 |
 | 抽完没人信结果 | 随机种子当场公开，同名单同种子顺序完全一致，结果可复现 |
-| 主持人操作被观众看到 | 主控与大屏两个窗口，大屏没有任何可点元素 |
+| 主持人操作被观众看到 | 主控与大屏两个窗口，大屏没有任何可点击元素，只负责呈现 |
+| 想换成自己活动的品牌 | 设置页「品牌」组可改软件名、英文名、出品方、图标缺省字与自定义图标，无需改代码 |
 
-### 名字与图标
+> 适合公司年会、答谢会、团建台上抽奖，展会 / 门店现场互动，几十到几百人的场子；**不适合**需要审计留痕、多方监督、逐人核验的正式摇号（车牌、学位、保障房分配等）。
 
-软件叫「心飞抽奖」，出自我自己的项目线「心飞为你飞」。名字里那个「心」有两层意思：一是「心飞」这个前缀，二是抽奖这件事本身——台上那一下的紧张、顿住、然后笑出来，都在这颗心前面演完。
+## 三条主线
 
-图标是一块深红圆角方，中间一个白色「心」字，右下角一颗四角星芒。做法很朴素，因为它要同时活在三个位置：32 像素的窗口图标、36 像素的顶栏、900 像素的投影大屏。图形越复杂，缩到 32 像素就越糊，所以只留一个字加一颗星。
+1. **现场抽奖主线**：名单导入（Excel / CSV / TXT，支持姓名列、工号列、小组、编码自动识别）→ 奖项与名额配置（五档 + 自定义、权重、重复中奖限制、分组限流）→ 两段式抽奖（滚动 → 喊停落定）→ 作废 / 补抽 / 结果导出。
+2. **大屏呈现与公平主线**：独立投影大屏、四套皮肤、自适应字号、开场封面与倒计时、合成音效、揭晓实心牌子；随机抽样默认使用系统密码学熵源并支持外部种子复现，全程断网、无「指定必中」开关。
+3. **多端演示与分发主线**：PySide6 桌面程序（Windows / macOS / Linux）+ PyInstaller 离线打包 + 静态演示站（desktop / admin / mobile）+ 官网双轨发布到 GitHub Pages / Cloudflare Pages + pytest 单元测试与 UI 巡检。
 
-图标和名字都不是写死在代码里的：设置页的「品牌」组里能改软件名、英文名、出品方、图标缺省字，还能直接换一张自己的图片。改完之后顶栏、大屏、封面预览、任务栏一起换，不用重启。
+## 关键数字
 
-Gitee 与 GitHub 双端仓库名统一为 `itxinfei-lottery`，clone 地址与镜像链接均已切换；官网双站为 itxinfei.github.io/itxinfei-lottery 与 itxinfei-lottery.pages.dev。
+以下为 2026-12-19 对当前工作区的结构统计与项目文档自述（非压测数据）：
 
-## 二、功能
+- **技术栈**：Python **3.10+**、PySide6 **>=6.11**（Qt 6）、pydantic **>=2.13**、openpyxl **>=3.1**、pygame **>=2.6**（可选音效）、pytest **>=9.1**（开发测试）。
+- **功能规模（项目文档自述）**：主控约 **10 个页面**、设置约 **10 组 90 项**；大屏 **4 套皮肤**（深红 / 墨黑 / 纸白 / 纯白）、**5 档奖项 + 自定义档**；名单支持 **Excel / CSV / TXT** 三种格式。
+- **测试（项目文档自述）**：`tests/` 附带约 **160 个单元测试**（覆盖数据模型、抽样引擎、导入导出、音效、主题、大屏文字渲染），`tools/ui_audit/` 提供 UI 巡检脚本（文档称 321 项）。
+- **存储**：参与者 / 奖品 / 设置存 JSON（文本可直接编辑），活动与抽奖历史存 `data/lottery.db`（SQLite）；程序不向系统目录写数据，整个文件夹拷走即带走全部数据。
+- **演示与素材**：`docs/demo/` 含 **desktop / admin / mobile** 三个静态演示目录，`docs/screenshots/` 附 **9 张**界面截图，`docs/paid/` 附商业交付方案。
+- **许可**：Apache-2.0（见 [LICENSE](LICENSE)），第三方组件归属见 [NOTICE](NOTICE)。
 
-### 名单
+## 为什么选它
 
-输入框里敲回车就进列，不用来回点按钮。Excel、CSV、TXT 三种格式都能读，导出的也是这几种。
+- **为现场而设计**：主控与大屏双窗口分离，大屏无任何可点元素；F11 全屏、空格开抽、方向键切奖项，快捷键可在设置中改；揭晓牌子不会自动消失，留给主持人念名、合影的时间。
+- **结果可复现、可解释**：抽样使用 Python `random`，种子默认取 `secrets.randbits(32)` 系统级熵源，也支持外部传入种子；当场公开种子后，可用同一套名单复跑验证顺序。
+- **断网可用、离线分发**：PyInstaller 单文件夹打包，现场机器无需 Python、无需联网；数据全部保存在程序目录，U 盘拷走即可换电脑使用。
+- **品牌可配置而非写死**：软件名、英文名、出品方、图标缺省字与自定义图片都在「设置 → 品牌」中修改，顶栏、大屏、封面预览、任务栏同步更新，无需重启。
+- **工程化与可测试**：抽样引擎与动画渲染分离（先算结果再播动画），配套 pytest 与 UI 巡检；提供 `run.cmd` 一键启动、`tools/make_icon.py` 生成图标、`XinfeiLottery.spec` 打包配置。
+- **合规边界清晰**：不提供「指定某人必中」开关，定向仅通过限定范围（部门 / 客户组 / 年资等）实现；明确提示抽奖式有奖销售的法律上限与正式摇号的适用边界。
 
-顶部常驻总人数和已中奖人数，抬头就有数。删人、清空、去重、打乱排在一行里，改名单不用重开程序。
+## 界面预览
 
-导入的时候可以指定用哪一列当姓名、哪一列当工号，还能带上「小组」这一层——按小组分名额的场子会用到。编码也能选，Excel 存出来的 CSV 常带 BOM，默认就按 UTF-8-BOM 读，读不出来会自动再试 GBK。
-
-### 抽奖
-
-五档奖项加自定义档，每档名额单独配。同一个人不会在一轮里被抽到两次，换人换奖都不用重启。
-
-每人可以带权重，不填就是等概率。可以设「一个人最多中几次」；名额按小组平均分的场子，也能开分组限流，超了就不进候选池。
-
-抽错了按条作废，库存和资格一起还回去；补抽用同一个奖项再抽一名，前面那些人的结果不动。
-
-抽奖结果先算出来，再交给动画把名字滚出来。算和演是分开的：计算跑得再快也不会改变画面上滚的节奏，动画卡了一帧也改不了已经定下的结果。连抽二十轮不会白屏。
-
-### 大屏
-
-F11 进全屏，Esc 退出，空格开抽，左右方向键切奖项。这几个键在设置里可以关，也可以改成别的组合——有的场地把笔记本塞在讲台抽屉里，键盘上多按一个键都嫌麻烦。
-
-名字揭晓之后那块牌子不会自己消失。主持人要念、要等人上台、要合影，念完了按空格（或点一下、按方向键切下一个奖项）再往下走。倒计时和滚动是自动的，唯独这一步交给人。
-
-开场前可以挂一张活动主图当封面，配一个 3 到 10 秒的倒计时压场，比在台下喊"安静一下"体面。背景图支持 SVG，投到 4K 屏上边缘还是干净的，不会放大成一片马赛克。
-
-大屏有四套皮肤：深红、墨黑、纸白、纯白。这是给投影仪色温准备的——宴会厅的灯偏暖，深红最稳；亮房间或背光幕布，纸白更清楚。
-
-揭晓那一刻是一块实心牌子：深色底、一圈金边、名字白字放大。没有柔光、没有半透明、没有滤镜，因为这些东西在低亮度投影上都会把字晕开。宁可朴素，也要让最后一排看清是谁。
-
-### 音效
-
-开场、滚动、揭晓、掌声四段，都自带一套合成好的，开箱有声音。不满意可以换成自己的 WAV，设置页里选文件、当场试听、一键恢复内置。
-
-不装 pygame 就静默降级，抽奖照常跑，不会因为缺个声音弹报错。
-
-### 数据
-
-参与者、奖品、设置存 JSON，文本编辑器能直接打开改，改坏了也能手改回来。活动与抽奖历史存 `data/lottery.db`，查询和导出快一些。
-
-程序不往系统目录写东西，整个文件夹拷走就带走了全部数据。换台电脑接着用，插上 U 盘就行。
-
-### 界面
-
-主控有十个页面，分活动、数据、工具三组。配色五套，都在顶栏那个下拉里换，换完记住上次的选择。默认是明亮那套——开会前你还要对着屏幕点半天，灯亮着的会议室里，深色底看久了眼睛更累；深色留给关灯的舞台。
+以下为仓库自带截图（`docs/screenshots/`），展示主控与大屏的真实界面：
 
 | 明亮（默认） | 暗黑 |
 | --- | --- |
-| ![明亮](docs/screenshots/01_lottery.png) | ![暗黑](docs/screenshots/04_theme_xinfei.png) |
+| ![明亮主题](docs/screenshots/01_lottery.png) | ![暗黑主题](docs/screenshots/04_theme_xinfei.png) |
 
 | 朱砂 | 青瓷 | 徽墨 |
 | --- | --- | --- |
 | ![朱砂](docs/screenshots/05_theme_cinnabar.png) | ![青瓷](docs/screenshots/06_theme_celadon.png) | ![徽墨](docs/screenshots/07_theme_ink.png) |
 
-后三套是中国传统色：朱砂和徽墨偏仪式感，适合年会和颁奖；青瓷适合白天、亮场、以及要截图放进文档的时候。
-
-名单页和奖品页：
-
-| 参与者 | 奖品管理 |
+| 参与者名单 | 奖品管理 |
 | --- | --- |
 | ![参与者](docs/screenshots/02_participants.png) | ![奖品管理](docs/screenshots/03_prizes.png) |
 
-大屏的待抽与开抽两态：
-
-| 待抽 | 滚动中 |
+| 大屏待抽 | 大屏滚动中 |
 | --- | --- |
 | ![大屏待抽](docs/screenshots/08_stage_idle.png) | ![大屏滚动中](docs/screenshots/09_stage_rolling.png) |
 
-开抽是两段式的：按一次空格名字滚起来，主持人喊停，再按一次空格才落定。鼠标点一下屏幕、或者点底栏那个「停」也一样。滚多久由现场决定，不由计时器决定——这是国内现场的常规打法，程序自己数秒反而跟不上主持人的节奏。
+在线静态演示：[桌面演示（GitHub Pages）](https://itxinfei.github.io/itxinfei-lottery/demo/desktop/) · [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/demo/desktop/)（访问码 `itxinfei`，`admin / 123456`；静态 mock 不连接真实抽奖逻辑）。
 
-不想这么用，设置里把「两段式」关掉，就回到一口气滚完、自己减速停下的老手感。
+## 系统架构
 
-### 设置
+程序为 **Python 桌面应用**，源码主包为 `app/`，根目录 `main.py` 调用 `app.main` 启动 PySide6 界面；按抽样引擎、数据模型、界面、音效、导入导出与本地存储等职责组织（具体模块以仓库 `app/` 目录为准）。
 
-设置页十组、九十项，全部接到真实逻辑上，没有摆着好看的开关。改完保存就生效，不用重启：
-
-| 组 | 管什么 |
-| --- | --- |
-| 品牌 | 软件名、英文名、出品方、图标缺省字、自定义图标文件 |
-| 文案与称谓 | 活动名、副标题、按钮文字、空状态提示、单位称谓（公司/学校/政府/医院/社区/门店六套预设，也能逐条改） |
-| 动画 | 滚动时长、节奏、是否两段式（喊停才落定）、是否减速、揭晓入场方式与时长、纸屑数量、落定后是否自动接下一轮 |
-| 舞台 | 皮肤、标题字号、字距、是否显示副标题与种子 |
-| 抽奖规则 | 默认模式、每批人数、能否重复中奖、最多中几次、分组限流、抽前确认、空池拦住 |
-| 名单显示 | 是否显示工号/小组/头像、手机号打码、每页行数、默认排序 |
-| 导入 | 编码、姓名列、工号列、小组列、是否去空白、是否跳过重复 |
-| 导出 | 默认格式、是否含作废记录、是否含手机号原文、导完是否打开文件夹 |
-| 音效 | 开关、音量、全屏静音、循环、四段声音各自的文件 |
-| 窗口 | 记住尺寸、置顶、高对比、最小字号、Esc/空格/F11 三键各自是否生效 |
-
-唯一不给改的是布局尺寸：工具栏 52、侧栏 216、状态栏 30。这几个数写死在代码里。理由很实际——现场的人靠肌肉记忆找按钮，位置一变就得重新找。
-
-## 三、换自己的名字和图标
-
-这个程序是给「心飞为你飞」做的，但别人拿去用在自家年会上，顶栏总不能还写着我的名字。所以品牌这一组做成了正式的设置项，不是藏着改代码。
-
-打开「设置 → 品牌」：
-
-| 项 | 说明 |
-| --- | --- |
-| 软件名称 | 窗口标题、任务栏、状态栏都跟着它 |
-| 英文名 | 大屏活动名下面那行小字，默认取它的大写 |
-| 出品方 | 设置页底部的署名 |
-| 图标缺省字 | 没有图标图片时，方块里显示的那个字 |
-| 图标文件 | 自己的 PNG / ICO / SVG，路径存在设置里 |
-
-换图标只需要一张方图，建议 512×512、透明底或纯色底都有。程序不把图片嵌进配置，只记路径，所以：
-
-- 换回来的方式是点「内置」，立刻回到随包带的那张
-- 路径失效（U 盘拔了、文件删了）不会崩，自动退回内置图标
-- 顶栏 36 像素、大屏 48 像素、封面预览 56 像素，都是同一张图现缩的，换了立刻全换
-
-想把内置图标永久换成自己的，替换 `app/resources/logo-source.png` 再跑一次：
-
-```bash
-python tools/make_icon.py
+```text
+itxinfei-lottery/
+├── main.py                  统一启动入口（python main.py）
+├── app/                     主程序包（app.main 启动 PySide6 桌面版）
+├── legacy/                   旧版 tkinter 单文件实现（仅历史参考）
+├── tests/                    pytest 单元测试（引擎 / 模型 / 导入导出 / 音效 / 主题等）
+├── tools/                   make_icon.py 图标生成、ui_audit/ 界面巡检
+├── data/                    运行数据（JSON 配置与 lottery.db，随程序目录携带）
+├── assets/                   内置图标、音效等资源
+├── docs/                     演示站、截图、Wiki、商业方案与品牌素材
+├── prototypes/              原型与设计稿
+├── XinfeiLottery.spec       PyInstaller 打包配置
+├── requirements.txt         Python 依赖
+├── run.cmd                  Windows 双击启动脚本
+└── DESIGN.md / PRODUCT.md   设计与产品说明
 ```
 
-它会按源图缩出 512 的 `app/resources/logo.png` 和 256 的 `app/resources/app.ico`。后者是打包和任务栏用的。`docs/assets/logo-b.png` 是当初另一个方案（抽奖箱线稿），留着当参考。
+- **计算与表现分离**：抽奖结果先由抽样引擎算出，再交给动画层滚动呈现；动画卡顿不会改变已确定的结果，连抽多轮不白屏。
+- **本地存储**：参与者、奖品、设置以 JSON 保存（可手工编辑），活动与抽奖历史写入 SQLite（`data/lottery.db`）；程序不写系统目录。
+- **可选依赖降级**：未安装 pygame 时音效静默禁用，抽奖主流程不受影响；音效文件可在设置中替换为自定义 WAV。
+- **打包分发**：`XinfeiLottery.spec` 配合 PyInstaller 生成单文件夹产物；`tools/make_icon.py` 由源图生成 512 图标与 256 的 `app.ico`。
+- **演示部署**：`docs/demo/` 为纯静态站，由 `.github/workflows/deploy-cf-pages.yml` 部署到 GitHub Pages / Cloudflare Pages。
 
-## 四、关于公平
+## 技术栈
 
-这段写清楚，免得现场被问住。
+| 类别 | 选型（以 `requirements.txt` 与仓库文件为准） |
+| --- | --- |
+| 语言 | Python **3.10+** |
+| 桌面 GUI | PySide6 **>=6.11**（Qt 6） |
+| 数据校验 | pydantic **>=2.13** |
+| 名单导入导出 | openpyxl **>=3.1**（Excel），CSV / TXT 标准库 |
+| 音效（可选） | pygame **>=2.6**，缺失时静默降级 |
+| 测试 | pytest **>=9.1**；`tools/ui_audit/` UI 巡检 |
+| 存储 | JSON（配置 / 名单 / 奖品）+ SQLite（`data/lottery.db` 历史） |
+| 打包 | PyInstaller（`XinfeiLottery.spec`，单文件夹） |
+| 平台 | Windows / macOS / Linux（Linux 需 Qt 运行库） |
+| 演示与部署 | 静态 mock 演示站、GitHub Pages + Cloudflare Pages |
 
-抽样用 Python 的 `random`，种子默认取 `secrets.randbits(32)`，系统级的密码学熵源。同时支持从外部传种子：同一个种子进去，抽样顺序完全一致。
+> 本仓为 Python 桌面工程，不使用 Maven / Spring 技术栈；`.nvmrc` 仅用于文档站前端工具链，与桌面程序运行无关。
 
-这是个有意的设计——平时不可预测，需要证明的时候能复现。把种子当场公开，比如直接拿现场某个公开数字（日期、签到号）当种子，事后谁都能拿这套名单跑一遍，验证抽出来的是不是这些人、是不是这个顺序。
+## 快速启动
 
-这套机制扛不住有人提前把名单换掉，但它能保证几件事：名单固定、程序没有后门、全程断网、结果可复现。至于"信不信这台机器"，那是流程问题，不是代码问题。
+### 1. 环境准备
 
-再补一句合规上的边界，省得有人拿它去踩线：**《反不正当竞争法》明令禁止"故意让内定人员中奖"**，抽奖式有奖销售的最高奖也不得超过五万元。所以软件里没有"指定某人必中"这种开关，一个都不做。要做定向，做的是限定范围——只抽某个部门、只抽客户组、只抽年资满几年的——这既合法，现场也确实用得上。
-
-不同场子怎么配，见 [docs/SCENARIOS.md](docs/SCENARIOS.md)：年会、答谢宴、商场促销、学校班会、社区活动各一套组合，外加开抽前的检查表。
-
-## 五、快速开始
-
-> 启动命令（下方三条入口等价，打开同一个桌面版）。
-
-Python 3.10 以上。
+- 安装 Python **3.10+**（Windows 建议勾选 Add to PATH）。
+- 克隆仓库并创建虚拟环境：
 
 ```bash
 git clone https://gitee.com/itxinfei/itxinfei-lottery.git
@@ -245,10 +169,11 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
-python -m app.main
 ```
 
-三个入口等价，打开的是同一个桌面版：
+### 2. 启动桌面程序
+
+以下三个入口等价，打开的是同一个 PySide6 桌面版：
 
 ```bash
 python main.py        # 根目录入口
@@ -256,229 +181,107 @@ python -m app         # 包入口
 python -m app.main    # 模块入口
 ```
 
-Windows 上不想敲命令，双击根目录的 `run.cmd`。
+Windows 上不想敲命令，可直接双击根目录的 `run.cmd`。若未激活虚拟环境就直接运行系统 Python，会报 `No module named 'PySide6'`，请先激活 `.venv` 或在对应解释器中安装依赖。
 
-> 依赖装在虚拟环境里。没激活 `.venv` 就直接跑系统的 `python`，会报 `No module named 'PySide6'`——不是程序坏了，是跑错了 Python。
+### 3. Linux 额外依赖
 
-Linux 上如果报 Qt 平台插件加载失败（`xcb` 相关），补两个系统库：Debian/Ubuntu 用 `apt install libxcb-cursor0 libxkbcommon-x11-0`。
-
-## 启动命令
+若 Linux 上报 Qt 平台插件加载失败（`xcb` 相关），Debian / Ubuntu 可安装：
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows 用 .venv\Scripts\activate
-pip install -r requirements.txt
-python -m app.main                                  # 或 python main.py / python -m app
+sudo apt install libxcb-cursor0 libxkbcommon-x11-0
 ```
 
-## 六、开发与测试
-
-160 个单元测试，覆盖数据模型校验、抽样引擎、导入导出、音效、主题、大屏文字渲染：
+### 4. 运行测试与界面巡检
 
 ```bash
+# 单元测试（项目文档称约 160 个用例）
 pytest tests -q
-```
 
-界面另有一套巡检，直接起窗口按顺序点按钮，把"点了没反应"这种问题当断言抓。当前 321 项全过：
-
-```bash
+# 界面巡检（自动起窗口按顺序点击，项目文档称 321 项）
 python tools/ui_audit/run_all.py
 ```
 
-设置项有没有真的接上，有个静态盘点脚本，扫一遍代码里对设置字段的引用：
+### 5. 打包离线版本
 
-```bash
-python tools/audit_settings_wiring.py --unwired
-```
+使用 PyInstaller 按 `XinfeiLottery.spec` 打包为单文件夹产物，拷贝到现场机器即可双击运行，无需安装 Python、无需联网；也可直接从 [Releases](https://gitee.com/itxinfei/itxinfei-lottery/releases) 下载已构建的 Windows 版本。
 
-README 里这些图也是脚本出的，改完界面重跑一次就换新：
+### 6. 访问在线演示（无需本地环境）
 
-```bash
-python tools/capture_readme_shots.py
-```
+打开 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-lottery/) 或 [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看静态演示；在线页面不连接真实抽奖逻辑。
 
-## 七、打包分发
+## 文档与资源
 
-`XinfeiLottery.spec` 按 3.x 的入口和资源路径配好了，路径取 spec 所在目录，换机器也能打包：
+- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-lottery/) · [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)
+- [docs/demo/](docs/demo/)：desktop / admin / mobile 静态演示站源码。
+- [docs/screenshots/](docs/screenshots/)：9 张界面截图；[docs/wiki/](docs/wiki/)：使用与场景 Wiki。
+- [docs/paid/](docs/paid/)：商业交付方案（Markdown / Word）。
+- [PRODUCT.md](PRODUCT.md)：产品说明；[DESIGN.md](DESIGN.md)：设计与视觉约定。
+- [README.en.md](README.en.md)：English README；[CHANGELOG.md](CHANGELOG.md)：版本变更。
+- 仓库：[Gitee](https://gitee.com/itxinfei/itxinfei-lottery) · [GitHub](https://github.com/itxinfei/itxinfei-lottery) · [Releases](https://gitee.com/itxinfei/itxinfei-lottery/releases)。
 
-```bash
-pip install pyinstaller
-pyinstaller --noconfirm XinfeiLottery.spec
-```
+## 边界与限制
 
-产物是 `dist/XinfeiLottery/` 整个目录，里面是 `XinfeiLottery.exe` 加依赖。分发时把整个目录打包带走（U 盘、压缩包都行），双击 exe 就能跑，目标机器不需要装 Python，也不需要联网。
+- **定位是现场单机工具**：适合年会、答谢会、团建、门店互动等几十到几百人的活动；**不适合**需要审计留痕、多方监督、逐人核验的正式摇号（车牌、学位、保障房分配等），那类场景需要可复核流程与第三方见证。
+- **不涉及现金博彩**：本程序用于线下活动抽奖 / 抽签，不提供概率赌博、现金投注或赔率功能；抽奖式有奖销售应遵守《中华人民共和国反不正当竞争法》关于最高奖金额（不得超过五万元）等规定。
+- **没有「内定必中」开关**：软件不提供指定某人必中的功能；如需定向，应通过限定候选范围（部门、客户组、年资等）实现，既合规也贴合现场用法。
+- **可复现不等于防篡改**：随机种子可当场公开并复现结果，但机制无法防止有人提前替换名单；名单固定、程序无后门、全程断网、结果可复现是技术保证，「信不信这台机器」还取决于现场流程与监督。
+- **演示站为静态 mock**：在线 desktop / admin / mobile 页面仅展示界面与交互，不执行真实抽样、不读写本地数据；完整功能以本地桌面程序为准。
+- **跨平台差异**：Windows 体验最完整（含 `run.cmd` 与预构建包）；macOS / Linux 需自行安装依赖与 Qt 运行库，部分音效 / 打包行为可能因环境不同而有差异。
+- 生产或正式活动使用前，建议先在本机用真实名单完整彩排，并备份 `data/` 目录。
 
-**为什么不是单文件**：单文件模式每次启动都要把几十 MB 解压到临时目录，冷启明显更慢，杀软也更容易对「自己解压自己运行」的程序报毒。目录模式只在首次拷过去时占一次时间，之后启动就是直接加载。
+## 开源版与商业交付
 
-打包时容易漏的是资源：QSS 模板和 SVG 图标必须一起进包，否则下拉箭头、上下按钮、复选框的勾都会露白底；内置品牌图标也必须一起进，否则顶栏会退成一块字。spec 里这几条已经写好了，`PySide6.QtSvg` 也放进了 `hiddenimports`。
+- 本仓源码以 **Apache-2.0** 协议开源（见 [LICENSE](LICENSE)），可自由使用、修改与商用；第三方组件的许可归属见 [NOTICE](NOTICE)。
+- 若需要在开源版基础上提供**定制开发、品牌替换、现场部署支持、打包分发或整体交付**，可参考商业方案：
+  - [在线查看方案](docs/paid/商业交付说明-lottery.md)　·　[下载 Word 版](docs/paid/商业交付说明-lottery.docx)
+  - 咨询与报价：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 
-## 关键数字与技术栈
+## 授权与联系
 
-- **Python 3.10+** + **PySide6**（Qt 6 桌面 GUI），PyInstaller 单文件夹打包
-- 存储：**JSON + SQLite** 双后端，随机种子可公开、结果可复现
-- **5 套**配色 token + QSS 注入，**160 项**测试通过
-- **2 个窗口**：主控窗口 `main_window.py` + 大屏窗口 `stage_window.py`，独立皮肤
-- 跨平台：Windows / macOS / Linux，当前版本 v3.0.2
-
-以上是工程结构与版本统计，不是性能压测数据。
-
-## 八、项目结构
-
-```
-itxinfei-lottery/
-├── app/
-│   ├── main.py             # 入口：QApplication + 主窗口
-│   ├── context.py          # 应用上下文，仓库与会话的单例入口
-│   ├── core/               # 领域层：数据模型、抽奖引擎、仓库、设置模型
-│   ├── services/           # 导入导出、音效合成与播放、隐私处理
-│   ├── resources/          # 内置品牌图标：logo.png / app.ico / 设计源图
-│   └── ui/
-│       ├── main_window.py  # 主控窗口
-│       ├── stage_window.py # 大屏窗口（独立窗口、独立皮肤）
-│       ├── brand.py        # 软件名、出品方、图标的统一出口
-│       ├── stage_paint.py  # 大屏背景与贴图的公共绘制
-│       ├── vector.py       # SVG / 位图按目标像素重渲染
-│       ├── theme_manager.py# 五套配色 token 与 QSS 注入
-│       ├── themes/         # base.qss 模板（只写结构，配色由 token 填）
-│       ├── widgets/        # 倒计时、滚动、九宫格、老虎机、揭晓、粒子
-│       └── pages/          # 十个功能页
-├── tests/                  # pytest 单元测试
-├── tools/
-│   ├── ui_audit/           # 界面巡检，逐按钮点检
-│   ├── audit_settings_wiring.py
-│   ├── capture_readme_shots.py
-│   └── make_icon.py        # 源图 → 512 png + 256 ico
-├── docs/
-│   ├── screenshots/        # README 引用的界面图
-│   ├── assets/             # 图标方案留档
-│   └── SCENARIOS.md        # 各类场子的配置方案
-├── design/                 # 改版前的设计稿与说明
-├── legacy/                 # 1.x 的 tkinter 单文件实现，留作参考
-├── data/                   # 运行期数据：JSON 配置与 lottery.db
-├── XinfeiLottery.spec
-├── requirements.txt
-└── README.md
-```
-
-1.x 那个零依赖的单文件版本没有删，`legacy/tkinter_main.py` 还能直接跑。留着是因为确实有人就要"U 盘拷过去双击"这种形态。
-
-## 九、常见问题
-
-**1、Linux 上启动报 `could not load the Qt platform plugin "xcb"`**
-
-缺系统库，不是 Python 包的锅。Debian/Ubuntu 装 `libxcb-cursor0 libxkbcommon-x11-0`，CentOS 系对应 `libxcb libxkbcommon-x11`。
-
-**2、界面中文显示成方块**
-
-系统缺中文字体。Windows 上一般不会遇到；Linux 装一套中文字体（比如 `fonts-noto-cjk`）再重启程序。
-
-**3、投影到大屏后字太小、或者边缘发虚**
-
-先按 F11 进全屏，字号会按屏幕高度重算。还显小就把显示分辨率调低一档，比改界面省事——投影仪的分辨率往往远低于电脑屏幕，硬拉高只会更糊。
-
-另外别用系统的缩放倍率（125%、150% 这类）。窗口缩放和照片缩放不是一回事，字会被重新采样。
-
-**4、抽奖结果能作弊吗**
-
-程序不联网、没有后门、结果可复现，但它自证不了"我没动过名单"。要更硬的公信力，靠公开种子加现场监督，见「四、关于公平」。
-
-**5、数据存在哪**
-
-参与者、奖品、设置在 `data/` 下的 JSON 里，抽奖历史在 `data/lottery.db`。程序不往系统目录写东西，拷走整个文件夹就能带走全部数据。
-
-**6、没有音效声音**
-
-音效依赖 `pygame`，没装的时候程序自动禁用，不影响抽奖。要开就 `pip install pygame`，四段声音可以在设置页里各换成自己的 WAV。
-
-**7、界面配色想换一种**
-
-顶栏右侧的下拉里五套随时切，下次打开还是这一套。想加第六套，在 `app/ui/theme_manager.py` 里补一组色值就行，不用再抄一份样式表。
-
-**8、设置改了没反应**
-
-先确认点的是「保存」不是「关闭」。如果确实保存了还不生效，跑一次 `python tools/audit_settings_wiring.py --unwired`，它会把"有字段但没人读"的地方列出来。
-
-**9、想换成自己公司的名字和图标**
-
-设置页「品牌」组里改，改完顶栏和大屏当场就换。想连安装包图标一起换，替换 `app/resources/logo-source.png` 后跑 `python tools/make_icon.py`，再重新打包。详见「三、换自己的名字和图标」。
-
-## 十、开源协议
-
-本项目采用 Apache License 2.0（SPDX `Apache-2.0`），全称见 [LICENSE](LICENSE)，第三方组件的许可清单见 [NOTICE](NOTICE)。
-
-简单说：商用、私有化部署、二次开发、改完再卖，都不用另外找我要授权 —— 只要保留版权声明和 NOTICE，改过的文件注明改动即可。
-
-| 你可以 | 你需要 |
-|---|---|
-| 商用、内部部署、客户现场交付 | 保留 LICENSE 与 NOTICE，不得删掉版权声明 |
-| 修改源码、二次开发、换皮重发 | 改过的文件上注明「已修改」 |
-| 打包进自己的产品或服务里卖 | 附上 Apache-2.0 的许可副本 |
-| 再分发，包括商业再分发 | 用了专利商标的，不得暗示作者为你背书 |
-
-不提供任何担保。年会上抽错奖、名单导出错、电脑当场蓝屏，责任都在使用者这边 —— 正式场合请提前演练一遍，重要名单导出留档。
-
-本仓库早期版本曾在 MIT 与 BUSL-1.1 下发布，那些版本的权利按当时各自的许可证继续有效，不因本版本改变而回收；自本版本起适用 Apache-2.0。
-
-参与开发前看一眼 [CONTRIBUTING.md](CONTRIBUTING.md)：提交信息用中文 `type: 简述`，一个 PR 只做一件事。安全问题走 [SECURITY.md](SECURITY.md)。
-
-## 十一、交流与授权
-
-<p align="center">
-  <a href="https://qm.qq.com/cgi-bin/qm/qr?k=0&group_code=661543188"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-661543188-blue.svg?logo=tencentqq&logoColor=white" alt="QQ群"></a>
-  <a href="mailto:itxinfei@gmail.com"><img src="https://img.shields.io/badge/email-itxinfei%40gmail.com-orange.svg" alt="email"></a>
-  <a href="https://gitee.com/itxinfei"><img src="https://img.shields.io/badge/Gitee-itxinfei-C71D23.svg?logo=gitee&logoColor=white" alt="gitee"></a>
-</p>
-
-商业授权、定制开发、现场支持：QQ 747011882 ｜ 邮箱 itxinfei@gmail.com ｜ 公众号「心飞为你飞」
-
-心飞抽奖属于「心飞」系列（Gitee `itxinfei`）。
-
----
-
-<p align="center">
-  <b>如果这个工具帮你省了一个通宵的调试，点个 Star 就是最好的回报。</b>
-</p>
-
-## 界面截图
-
-> 以下截图取自仓库 `docs/screenshots/`，为桌面端现场程序实际运行界面。
-
-<div align="center">
-<img src="docs/screenshots/01_lottery.png" alt="抽奖主界面" width="100%">
-</div>
-
-<p align="center"><sub>抽奖主界面</sub></p>
-
-<div align="center">
-<img src="docs/screenshots/02_participants.png" alt="参与人员管理" width="100%">
-</div>
-
-<p align="center"><sub>参与人员管理</sub></p>
-
-<div align="center">
-<img src="docs/screenshots/03_prizes.png" alt="奖项设置" width="100%">
-</div>
-
-<p align="center"><sub>奖项设置</sub></p>
-
-<div align="center">
-<img src="docs/screenshots/08_stage_idle.png" alt="大屏端 · 等候页" width="100%">
-</div>
-
-<p align="center"><sub>大屏端 · 等候页</sub></p>
-
-## 联系
-
-技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
-
+- 开源协议：[Apache-2.0](LICENSE)；第三方归属：[NOTICE](NOTICE)。
+- 作者：心飞为你飞（itxinfei）。
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
-- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
-- 微信公众号：心飞为你飞 · 扫码关注
-  <img src="docs/心飞为你飞.jpg" alt="心飞为你飞 公众号二维码" width="160">
 - Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+- 微信公众号「心飞为你飞」，扫码关注：
 
-## 商业交付说明
+<p align="center">
+  <img src="docs/心飞为你飞.jpg" alt="心飞为你飞 公众号二维码" width="160">
+</p>
 
-本仓以 Apache-2.0 协议开源，可自由修改与商用。本仓不属于可上线业务系统，交付形态与定价方式见说明：
+## 常见问题（FAQ）
 
-- [在线查看说明](docs/paid/商业交付说明-lottery.md)　|　[下载 Word 版](docs/paid/商业交付说明-lottery.docx)
-- 咨询：itxinfei@gmail.com
+**1. 双击运行提示 `No module named 'PySide6'`？**
+说明当前 Python 解释器没有安装依赖。请先激活虚拟环境（`.venv\Scripts\activate`）再 `pip install -r requirements.txt`，或在对应解释器中安装；Windows 也可直接双击 `run.cmd`。
+
+**2. Linux 启动报 Qt 平台插件 / `xcb` 错误？**
+安装系统库 `libxcb-cursor0` 与 `libxkbcommon-x11-0`（Debian / Ubuntu），并确认使用带图形界面的桌面会话。
+
+**3. 没有声音怎么办？**
+音效依赖 pygame，未安装时程序会静默降级、抽奖照常运行；也可在「设置 → 音效」中替换自定义 WAV 或调整音量。
+
+**4. 名单和抽奖数据存在哪里？**
+参与者、奖品与设置保存在程序目录的 JSON 文件中，活动与抽奖历史写入 `data/lottery.db`（SQLite）；整个程序文件夹可拷贝到 U 盘，换电脑后数据随行。
+
+**5. 如何换成自己的软件名和图标？**
+在「设置 → 品牌」中修改软件名、英文名、出品方、图标缺省字，或选择自己的 PNG / ICO / SVG 图标，保存后顶栏、大屏、封面与任务栏同步更新；永久替换内置图标可替换 `app/resources/logo-source.png` 后运行 `python tools/make_icon.py`。
+
+**6. 抽奖结果公平、可复现吗？**
+抽样默认使用系统密码学熵源（`secrets.randbits(32)`），并支持外部种子；公开种子后可用同一套名单复跑验证顺序。程序没有「指定必中」开关，但无法防止名单被提前替换，正式活动建议配合现场监督与名单封存。
+
+**7. 如何离线打包给现场使用？**
+使用 PyInstaller 按 `XinfeiLottery.spec` 打包为单文件夹产物，或直接从 Releases 下载 Windows 版本；拷贝到现场机器后双击运行，无需 Python 与网络。
+
+**8. 在线演示站怎么进？**
+访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-lottery/) 或 [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看静态演示；在线页面不执行真实抽奖。
+
+## 参与贡献
+
+欢迎提交 Issue 与 Pull Request。提交前请阅读：
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)：贡献流程与提交规范；
+- [SECURITY.md](SECURITY.md)：安全问题披露方式；
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)：社区行为约定；
+- [CHANGELOG.md](CHANGELOG.md)：版本变更记录；
+- [AGENTS.md](AGENTS.md)：仓库结构与协作约定。
+
+所有仓库主分支统一为 `master`；提交邮箱使用 `itxinfei@gmail.com`。提交前请确保 `pytest tests -q` 通过，并避免提交 `.venv/`、`build/`、`dist/`、`__pycache__/` 等构建与缓存产物。
