@@ -219,6 +219,11 @@ python tools/ui_audit/run_all.py
 - [README.en.md](README.en.md)：English README；[CHANGELOG.md](CHANGELOG.md)：版本变更。
 - 仓库：[Gitee](https://gitee.com/itxinfei/itxinfei-lottery) · [GitHub](https://github.com/itxinfei/itxinfei-lottery) · [Releases](https://gitee.com/itxinfei/itxinfei-lottery/releases)。
 
+- [模块与接口.md](docs/模块与接口.md)
+- [api.html](docs/api.html)
+- [doc.html](docs/doc.html)
+- [02-部署与运维.md](docs/wiki/02-部署与运维.md)
+
 ## 边界与限制
 
 - **定位是现场单机工具**：适合年会、答谢会、团建、门店互动等几十到几百人的活动；**不适合**需要审计留痕、多方监督、逐人核验的正式摇号（车牌、学位、保障房分配等），那类场景需要可复核流程与第三方见证。
