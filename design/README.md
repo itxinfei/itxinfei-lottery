@@ -282,7 +282,7 @@
 - 图标手写 SVG，1.5px 统一描边，不用 emoji。
 - 数字用等宽数字；动效只允许换内容，不允许动位置。
 
-这套写进 `DESIGN.md` 后，xfwm / xfwl / xfdj 等仓可以直接取色和字阶。
+这套写进 `DESIGN.md` 后，itxinfei-takeout / itxinfei-logistics / itxinfei-onsite 等仓可以直接取色和字阶。
 
 ## 十二、舞台配置
 

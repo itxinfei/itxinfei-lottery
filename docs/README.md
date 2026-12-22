@@ -1,4 +1,4 @@
-# 心飞抽奖（xfcj）文档站
+# 心飞抽奖（itxinfei-lottery）文档站
 
 > 仓库 README 讲「这是什么」，这里给出线上入口与使用手册。
 
@@ -8,9 +8,9 @@
 |---|---|
 | 源码（Gitee） | <https://gitee.com/itxinfei/itxinfei-lottery> |
 | 发行版 | <https://gitee.com/itxinfei/itxinfei-lottery/releases>（当前 v3.0.2） |
-| 项目官网 | <https://itxinfei.github.io/xfcj/> · <https://itxinfei-lottery.pages.dev/> |
-| 模块与接口 | <https://itxinfei.github.io/xfcj/api.html> |
-| 文档站 | <https://itxinfei.github.io/xfcj/doc.html> |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-lottery/> · <https://itxinfei-lottery.pages.dev/> |
+| 模块与接口 | <https://itxinfei.github.io/itxinfei-lottery/api.html> |
+| 文档站 | <https://itxinfei.github.io/itxinfei-lottery/doc.html> |
 
 ## 使用手册（Wiki）
 

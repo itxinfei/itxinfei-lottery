@@ -12,7 +12,7 @@
 | 场景配置方案 | [../SCENARIOS.md](../SCENARIOS.md) |
 | 源码 | <https://gitee.com/itxinfei/itxinfei-lottery> |
 | 发行版 | <https://gitee.com/itxinfei/itxinfei-lottery/releases> |
-| 项目官网 | <https://itxinfei.github.io/xfcj/> · <https://itxinfei-lottery.pages.dev/> |
+| 项目官网 | <https://itxinfei.github.io/itxinfei-lottery/> · <https://itxinfei-lottery.pages.dev/> |
 
 ## 适用读者
 
