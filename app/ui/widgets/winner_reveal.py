@@ -220,7 +220,7 @@ class WinnerReveal(QWidget):
 
         # 标题
         p.setPen(QColor(skin.accent))
-        title_font = QFont("Microsoft YaHei UI")
+        title_font = QFont("Noto Sans SC")
         title_font.setPointSize(22)
         title_font.setBold(True)
         p.setFont(title_font)
@@ -231,7 +231,7 @@ class WinnerReveal(QWidget):
 
         # 名单。字号固定，行高固定 —— 名字一多就往下排，不缩字号。
         p.setPen(QColor(skin.fg))
-        name_font = QFont("Microsoft YaHei UI")
+        name_font = QFont("Noto Sans SC")
         name_font.setPointSize(40)
         name_font.setBold(True)
         p.setFont(name_font)
@@ -242,7 +242,7 @@ class WinnerReveal(QWidget):
             )
         if len(self._winners) > 8:
             p.setPen(QColor(skin.muted))
-            small = QFont("Microsoft YaHei UI")
+            small = QFont("Noto Sans SC")
             small.setPointSize(15)
             p.setFont(small)
             p.drawText(
@@ -251,7 +251,7 @@ class WinnerReveal(QWidget):
             )
         # 底部那行怎么继续：居中，一分灰，不抢名字
         p.setPen(QColor(skin.muted))
-        hint_font = QFont("Microsoft YaHei UI")
+        hint_font = QFont("Noto Sans SC")
         hint_font.setPointSize(15)
         p.setFont(hint_font)
         hint_y = top + 58 + len(shown) * row_h + (36 if len(self._winners) > 8 else 0)

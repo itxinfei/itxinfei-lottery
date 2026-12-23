@@ -80,7 +80,7 @@ class CountdownWidget(QWidget):
         text = "GO!" if self._current == 0 else str(self._current)
         w, h = self.width(), self.height()
         font_size = self._font_size(w, h)
-        font = QFont("Microsoft YaHei UI", font_size)
+        font = QFont("Noto Sans SC", font_size)
         font.setBold(True)
         p.setFont(font)
 

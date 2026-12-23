@@ -226,7 +226,7 @@ class ScrollEffect(QWidget):
 
     def _name_font(self, font_size: int) -> QFont:
         """姓名字体。字距单拎出来，方便测试直接验它的效果。"""
-        font = QFont("Microsoft YaHei UI", font_size)
+        font = QFont("Noto Sans SC", font_size)
         font.setBold(True)
         if self._letter_spacing > 0:
             font.setLetterSpacing(

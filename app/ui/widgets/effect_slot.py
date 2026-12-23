@@ -146,7 +146,7 @@ class SlotEffect(QWidget):
             offset = self._col_offsets[i] if self._col_running[i] else self._col_final[i]
             n_items = len(self._candidates)
             visible_start = int(offset // cell_h)
-            font = QFont("Microsoft YaHei UI", max(10, int(32 * self._font_scale)))
+            font = QFont("Noto Sans SC", max(10, int(32 * self._font_scale)))
             font.setBold(True)
             p.setFont(font)
 
