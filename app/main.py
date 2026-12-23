@@ -43,7 +43,7 @@ def main() -> int:
     app.setWindowIcon(brand.app_icon())
 
     # 默认字体
-    font = QFont("Microsoft YaHei UI", 10)
+    font = QFont("Noto Sans SC", 10)
     app.setFont(font)
 
     # 加载上次用的主题（读不到就回亮色）

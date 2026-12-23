@@ -26,7 +26,7 @@ from PySide6.QtGui import QFont, QFontDatabase  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 app = QApplication(sys.argv)
-app.setFont(QFont("Microsoft YaHei UI", 10))
+app.setFont(QFont("Noto Sans SC", 10))
 
 # offscreen 平台不读系统字体表，中文会整片方块，得自己挂进来
 for font_file in (r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\msyhbd.ttc"):
