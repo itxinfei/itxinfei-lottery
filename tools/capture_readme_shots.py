@@ -28,10 +28,22 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 app = QApplication(sys.argv)
 app.setFont(QFont("Noto Sans SC", 10))
 
-# offscreen 平台不读系统字体表，中文会整片方块，得自己挂进来
-for font_file in (r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\msyhbd.ttc"):
-    if Path(font_file).exists():
-        QFontDatabase.addApplicationFont(font_file)
+# offscreen 平台不读系统字体表，中文会整片方块，得自己挂进来。
+# 只用免费可商用的字体：优先思源黑体，其次思源宋体；不再引用微软雅黑/黑体等商业字体文件。
+FREE_CJK_FONTS = (
+    r"C:\Windows\Fonts\NotoSansSC-Regular.ttf",
+    r"C:\Windows\Fonts\Noto Sans SC.ttf",
+    r"C:\Windows\Fonts\NotoSansSC-Medium.otf",
+    r"C:\Windows\Fonts\NotoSerifSC-VF.ttf",
+    r"C:\Windows\Fonts\Source Han Serif SC Heavy (TrueType).ttf",
+)
+_loaded_fonts = [
+    f for f in FREE_CJK_FONTS if Path(f).exists()
+]
+for _font_file in _loaded_fonts:
+    QFontDatabase.addApplicationFont(_font_file)
+if not _loaded_fonts:
+    print("警告：本机没找到免费中文字体（Noto Sans SC / 思源宋体），截图中文可能显示为方块。")
 
 from app.context import AppContext  # noqa: E402
 from app.core import Participant, Prize  # noqa: E402
