@@ -2,6 +2,72 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
+## v3.1.0（2026-12-25）
+
+### 新增
+
+- feat(analytics): 官网接入 Cloudflare Web Analytics 双轨埋点
+- feat(demo): 门禁项目名切到 itxinfei-lottery
+- feat(demo): 演示站统一扫码门禁与登录图形验证码
+- feat: 演示站补真实登录页，访问码弹窗浮在登录页之上
+- feat: 演示站链接支持 ?code= 访问码自动放行（无需复制粘贴）
+- feat: 演示站首屏改为登录页，未通关前不展示后台（访问码 itxinfei）
+- feat: 演示站首屏统一为公众号口令登录门禁（口令 itxinfei）
+- feat(demo): 演示端统一先登录（admin/123456）
+- feat: 演示站加登录入口，水印统一为「演示环境 · 心飞软件」
+- feat: 补齐全套品牌物料（logo/favicon/og/小程序/UI兜底）
+
+### 修复
+
+- fix: 截图脚本改用免费中文字体，不再加载微软雅黑
+- fix: 清理旧代号，修复 Pages 死链与资源路径
+- fix(analytics): 修复 GitHub Pages 云统计信标未加载
+- fix(docs): 演示站门禁项目键与仓库链接改为 itxinfei-* 新名
+- fix(site): 站点基路径由 /xfcj/ 改为 /itxinfei-lottery/，修复改名后 GitHub Pages 样式丢载
+- fix: 门禁脚本与二维码改短缓存，避免改版后老访客拿旧版
+- fix: 门禁 SDK 缺省按演示登录页骨架渲染，杜绝后台先渲染再盖遮罩
+- fix: 首页首屏图 src 与 srcset 同步站点前缀，消除 GitHub Pages 裂图
+- fix: 访问码弹窗一律水平居中，取消演示登录页下的左偏布局
+- fix: 演示站门禁改为浮在演示页上的轻模糊弹层
+- fix(docs): 补 CF 路径前缀映射，修复演示入口落首页
+- fix: 演示页数据快照时间改为浏览器本地时间动态显示
+- fix: 演示页字块按字符数自适应字号
+
+### 性能
+
+- perf: 门禁二维码改为内联 data URI，去掉独立图片请求并加一次失败重试
+- perf(docs): 补 Cloudflare 响应头长缓存规则
+
+### 文档与维护
+
+- docs: 官网与演示链接切换到 Cloudflare Pages
+- chore: 补齐开源协作基建（CODEOWNERS / dependabot / 行为准则）
+- docs(readme): 开头点明克隆后跑不起来是正常的，避免重复提问
+- style: Qt 渲染字体改 Noto Sans SC，清除微软雅黑指定
+- style: 字体栈统一 Noto Sans SC 优先，清理商业字体声明
+- style: 全站字体改用免费可商用的思源黑体（Noto Sans SC），清除商业字体声明
+- chore: 删除误入库的 .site-publish 发布产物并加入忽略
+- docs: 同步官网最新构建产物
+- docs: README 补接口与部署文档入口
+- docs: 按九段模板统一 README 结构并核对技术栈与合规边界
+- docs: 价目表补充声明——模板参考价，非最终报价（2026-12-18）
+- docs: 补齐商业交付文档入库并放行 docs/paid
+- docs: 增加商业交付方案（在线可读版 + Word 版）并补 README 入口
+- docs(readme): 对齐心飞模板顶部版式并重生 ITXINFEI LOTTERY banner
+- docs: 官网与演示链接统一为根路径写法
+- docs: 优化 README 提升自荐完善度
+- docs(lottery): 统一 Gitee 旧仓库链接为 itxinfei-lottery 现路径
+- chore(docs): 清理旧代号静态资源并重建站点产物
+- chore(web): 联系邮箱统一 itxinfei@gmail.com；重建官网产物（OG/域名修正）
+- docs(readme): A档品牌统一轻量优化（旧Gitee path清零、演示版式、联系/License补全、Node版本笔误）
+- …… 另 42 条
+
+### 其它
+
+- 演示站补齐到 3 端并统一官网页脚，官网演示矩阵同步
+- 移除 /xfcj 旧路径兼容规则
+
+
 ## 3.0.2 - 2026-11-21
 
 这一轮只动两件事：界面上那些"能用但别扭"的地方，以及数据增删改的顺手程度。没有新玩法，抽奖引擎的逻辑一行没改。
