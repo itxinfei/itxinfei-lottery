@@ -9,8 +9,8 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-lottery/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-lottery/demo/desktop/"><b>💻 桌面演示</b></a>
+  <a href="https://itxinfei-lottery.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-lottery.pages.dev/demo/desktop/"><b>💻 桌面演示</b></a>
 </p>
 
 <p align="center">
@@ -114,7 +114,7 @@
 | --- | --- |
 | ![大屏待抽](docs/screenshots/08_stage_idle.png) | ![大屏滚动中](docs/screenshots/09_stage_rolling.png) |
 
-在线静态演示：[桌面演示（GitHub Pages）](https://itxinfei.github.io/itxinfei-lottery/demo/desktop/) · [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/demo/desktop/)（访问码 `itxinfei`，`admin / 123456`；静态 mock 不连接真实抽奖逻辑）。
+在线静态演示：[桌面演示（GitHub Pages）](https://itxinfei-lottery.pages.dev/demo/desktop/) · [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/demo/desktop/)（访问码 `itxinfei`，`admin / 123456`；静态 mock 不连接真实抽奖逻辑）。
 
 ## 系统架构
 
@@ -217,11 +217,11 @@ python tools/ui_audit/run_all.py
 
 ### 6. 访问在线演示（无需本地环境）
 
-打开 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-lottery/) 或 [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看静态演示；在线页面不连接真实抽奖逻辑。
+打开 [GitHub Pages 演示站](https://itxinfei-lottery.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看静态演示；在线页面不连接真实抽奖逻辑。
 
 ## 文档与资源
 
-- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-lottery/) · [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)
+- [项目官网（GitHub Pages）](https://itxinfei-lottery.pages.dev/) · [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)
 - [docs/demo/](docs/demo/)：desktop / admin / mobile 静态演示站源码。
 - [docs/screenshots/](docs/screenshots/)：9 张界面截图；[docs/wiki/](docs/wiki/)：使用与场景 Wiki。
 - [docs/paid/](docs/paid/)：商业交付方案（Markdown / Word）。
@@ -287,7 +287,7 @@ python tools/ui_audit/run_all.py
 使用 PyInstaller 按 `XinfeiLottery.spec` 打包为单文件夹产物，或直接从 Releases 下载 Windows 版本；拷贝到现场机器后双击运行，无需 Python 与网络。
 
 **8. 在线演示站怎么进？**
-访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-lottery/) 或 [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看静态演示；在线页面不执行真实抽奖。
+访问 [GitHub Pages](https://itxinfei-lottery.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-lottery.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看静态演示；在线页面不执行真实抽奖。
 
 ## 参与贡献
 
